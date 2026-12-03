@@ -475,6 +475,12 @@ Another feature implemented by **dmmpy** for ADS1220 is oversampling. It is acti
 
 To speed up readout, especially with oversampling enabled, one can activate ADC turbo mode by setting the *turbo=1* parameter. It will reduce conversion time by the factor of two.
 
+Note that China sellers may have counterfeit ADS1220 that typically demonstrate the following anomalies:
+1. Large zero offset exceeding limits specified in the datasheet (>30µV).
+1. Zero low order bits in the temperature sensor mode. Original chips should have noise in low order bits since they are produced by the same 24bit ADC used for  voltage measurements.
+
+One can test both cases by running dual channel acquisition with *mux=14,amux=15* parameters.
+
 ### Working with ADS1263 ADC boards
 To be able to communicate with ADS1263 ADC board you need to connect it to CH347T USB adapter with signals listed in [SPI devices connected via USB adapter](#spi-devices-connected-via-usb-adapter) chapter except for DRDY signal which is not used by **dmmpy**. The ADS1263 has two power inputs (digital and analog), so that you have to connect both of them. The analog power voltage should be either 5V or ±2.5V. The CS signal should be connected to CS0 pin of the adapter. This pin can be changed by setting *spi_cs* parameter if necessary.
 
