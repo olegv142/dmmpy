@@ -18,6 +18,7 @@ from adapters.fnirsi import FNB48pUsb, FNB48pBt, FNB58Usb, FNB58Bt, FNAC28, FNBC
 from adapters.ina import INA226Device, INA228Device
 from adapters.mcp3421 import MCP3421Device
 from adapters.ads1115 import ADS1115Device
+from adapters.ads1219 import ADS1219Device
 from adapters.ads1220 import ADS1220Device
 from adapters.ads1263 import ADS1263Device
 from adapters.ad5593 import AD5593Device
@@ -42,6 +43,7 @@ _supported_devices = (
     MCP3421Device,
     AD5593Device,
     ADS1115Device,
+    ADS1219Device,
     ADS1220Device,
     ADS1263Device
 )

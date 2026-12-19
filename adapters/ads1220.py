@@ -92,6 +92,7 @@ class ADS1220Device(SPIDevice):
         """Set PGA gain for the given readout channel"""
         assert 0 <= chan < self.NCHANNELS
         if gain in (1, 2, 4, 8, 16, 32, 64, 128):
+            self.GAIN = self.GAIN.copy()
             self.GAIN[chan] = gain
             return True
         return False

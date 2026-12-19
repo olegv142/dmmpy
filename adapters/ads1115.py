@@ -46,6 +46,7 @@ class ADS1115Device(I2CDevice):
         """
         assert 0 <= chan < self.NCHANNELS
         if gain in (0, 1, 2, 4, 8, 16):
+            self.GAIN = self.GAIN.copy()
             self.GAIN[chan] = gain
             return True
         return False
