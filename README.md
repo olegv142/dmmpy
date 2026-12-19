@@ -67,6 +67,9 @@ This is a low-cost Analog to Digital Converter chip manufactured by Microchip. T
 #### ADS1115 16-bit ADC
 This is an inexpensive Analog to Digital Converter chip manufactured by Texas Instruments. They are sold by many vendors in a convenient form, soldered to small printed circuit boards with all necessary connectors. The **dmmpy** is able to collect readings from such boards by means of one of the three USB to I2C adapters described above. You only have to connect the ADS1115 board to the USB adapter board by 4 wires (GND, VCC, SDA, SCL). The ADS1115 is able to measure voltages with resolution down to ~8µV. It is equipped with a convenient multiplexer matrix, allowing you to choose between four input pins. It may be handy while sampling sequentially several voltage sources from your python script. See [Working with ADS1115 ADC boards](#working-with-ads1115-adc-boards) for more details.
 
+#### ADS1219 24-bit ADC
+The ADS1219 is a 24-bit I2C Analog to Digital Converter chip manufactured by Texas Instruments. It is sold by many vendors soldered to ready to use modules. It looks like simplified version of ADS1220 ADC (see [below](#ads1220-24-bit-adc)) with I2C interface instead of SPI. On the other hand, it has one important feature - a high-impedance input buffer - which is not present in the other supported ADCs. However, this comes at a price: increased input offset. Interestingly, when the ADS1219 is powered by 5 V instead of 3.3 V, the input offset further increases by a factor of 4. See [source code](adapters/ads1219.py) and [device datasheet](https://www.ti.com/lit/ds/symlink/ads1219.pdf) for more information.
+
 ### SPI devices connected via USB adapter
 The CH347T is the only USB to SPI adapter supported by **dmmpy**. Typically you will need the following connections between your SPI ADC device and the adapter board.
 
@@ -310,18 +313,18 @@ Some devices need special settings not applicable to other device. There is a sp
 | int_ref        | Internal reference enable                                          | 1                | AD5593           |
 | inp            | Main readout channel ADC input                                     | 0                | AD5593           |
 | ainp           | Alternative readout channel ADC input                              | 8 (temp. sensor) | AD5593           |
-| mux            | ADC input multiplexer configuration                                | device specific  | ADS1115, ADS1220 |
-| amux           | Alternative channel ADC input multiplexer configuration            | device specific  | ADS1115, ADS1220 |
-| vref           | Selects the source of ADC reference voltage                        | internal         | ADS1220          |
+| mux            | ADC input multiplexer configuration                                | device specific  | ADS1115, ADS1219, ADS1220 |
+| amux           | Alternative channel ADC input multiplexer configuration            | device specific  | ADS1115, ADS1219, ADS1220 |
+| vref           | Selects the source of ADC reference voltage                        | internal         | ADS1219, ADS1220 |
 | fir            | Selects ADC filtering mode                                         | 50Hz reject      | ADS1220          |
 | turbo          | Enables ADC turbo mode                                             | 0                | ADS1220          |
 | bcs            | Enables burn-out current sources                                   | 0                | ADS1220          |
-| oc             | Enables offset compensation                                        | 0                | ADS1220          |
-| os             | Enables oversampling                                               | 0                | ADS1220          |
+| oc             | Enables offset compensation                                        | 0                | ADS1219, ADS1220 |
+| os             | Enables oversampling                                               | 0                | ADS1219, ADS1220 |
 | rdy            | SPI adapter gpio pin used as ADC data ready input                  | 6                | ADS1220          |
 | spi_cs         | SPI Chip Select pin used, disables using CS signal if set to -1    | 0                | ADS1220, ADS1263 |
-| gain           | ADC amplifier gain                                                 | 0 (ADS1115) or 1 | MCP3421, ADS1115, ADS1220, ADS1263 |
-| again          | Alternative channel ADC amplifier gain                             | 0                | ADS1115, ADS1220 |
+| gain           | ADC amplifier gain                                                 | 0 (ADS1115) or 1 | MCP3421, ADS1115, ADS1219, ADS1220, ADS1263 |
+| again          | Alternative channel ADC amplifier gain                             | 0 (ADS1115) or 1 | ADS1115, ADS1219, ADS1220 |
 | gain2          | ADC2 amplifier gain                                                | 1                | ADS1263          |
 | i1mux          | Selects the first excitation current source connection             | off              | ADS1220, ADS1263 |
 | i2mux          | Selects the second excitation current source connection            | off              | ADS1220, ADS1263 |
