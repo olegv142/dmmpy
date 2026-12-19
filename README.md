@@ -360,6 +360,7 @@ By default, the **dmm-get** tool expects the UT61X+ multimeter as the target dev
 | TI      | INA226 with I2C to USB adapter               | -M INA226             | INA226                             |
 |         | INA228 with I2C to USB adapter               | -M INA228             | INA228                             |
 |         | ADS1115 with I2C to USB adapter              | -M ADS1115            | ADS1115                            |
+|         | ADS1219 with I2C to USB adapter              | -M ADS1219            | ADS1219                            |
 |         | ADS1220 with SPI to USB adapter              | -M ADS1220            | ADS1220                            |
 |         | ADC1263 with SPI to USB adapter              | -M ADC1263            | ADC1263                            |
 | Analog Devices | AD5593 with I2C to USB adapter        | -M AD5593             | AD5593                             |
