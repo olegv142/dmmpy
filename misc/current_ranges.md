@@ -19,7 +19,7 @@
 |             |                 | 20 / .001 A    |                  |                                    |         |
 | ZOYI        | 10 / .001 mV    | 100 / .01 µA   | 100 Ohm          | $\color{green}{\text{10 / .001}}$  | EBTN    |
 | ZT-Y        |                 | 1000 / .1 µA   | 100 Ohm          | $\color{green}{\text{100 / .01}}$  | BEEPS   |
-|             |                 | 10 / .001 mA   | 1 Ohm            | $\color{green}{\text{10 / .001}}$  |         |
+|             |                 | 10 / .001 mA   | 1 Ohm            | $\color{green}{\text{10 / .001}}$  | DB      |
 |             |                 | 100 / .01 mA   | 1 Ohm            | $\color{green}{\text{100 / .01}}$  |         |
 |             |                 | 1 / .0001 A    |                  |                                    |         |
 |             |                 | 10 / .001 A    |                  |                                    |         |
